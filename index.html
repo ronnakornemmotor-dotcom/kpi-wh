@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16a34a">
+<title>KPI ความเสียหายจากการจัดเก็บใน WH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/css/app.css?v=2c40fdac">
+<link rel="icon" href="assets/img/logo.jpg">
+</head>
+<body>
+<script>try{if(localStorage.getItem("kpiwh.sideMini")==="1")document.body.className+=" side-mini"}catch(e){}</script>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<!-- ============ เมนูหลัก: sidebar (PC) / แถบไอคอน (แท็บเล็ต) / แถบล่าง (มือถือ) ============ -->
+<aside class="sidebar" id="sidebar">
+  <div class="brandmark side-brand">
+    <span class="logo-em" role="img" aria-label="EM — Future E-Mobility You Trust"></span>
+    <span class="txt"><b>KPI WH</b><small>ความเสียหายจากการจัดเก็บในงาน WH</small></span>
+  </div>
+  <div class="side-label" aria-hidden="true">รายงาน KPI</div>
+  <nav class="nav" id="nav" aria-label="เลือกมุมมองของรายงาน">
+    <button class="nav-item active" type="button" data-view="dash" aria-current="page" title="Dashboard KPI รวม">
+      <svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
+      <span class="lb">Dashboard KPI รวม</span><span class="lb-s" aria-hidden="true">ภาพรวม</span>
+    </button>
+    <button class="nav-item" type="button" data-view="kpi1" title="ข้อ 1  KPI เสียหาย WH">
+      <svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20V14"/></svg>
+      <span class="lb">ข้อ 1  KPI เสียหาย WH</span><span class="lb-s" aria-hidden="true">ข้อ 1</span>
+    </button>
+    <button class="nav-item" type="button" data-view="kpi2" title="ข้อ 2 KPI ข้อมูลจัดการสินค้า">
+      <svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3.4l8.5 4.1-8.5 4.1L3.5 7.5Z"/><path d="M3.5 7.5v9l8.5 4.1 8.5-4.1v-9M12 11.6v9"/></svg>
+      <span class="lb">ข้อ 2 KPI ข้อมูลจัดการสินค้า</span><span class="lb-s" aria-hidden="true">ข้อ 2</span>
+    </button>
+    <button class="nav-item" type="button" data-view="kpi3" title="ข้อ 3 KPI ส่งเบิกสินค้า (ไม่มีสินค้า / ส่งพ่นสี)">
+      <svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 3H8l1-3Z"/><path d="M6 7h12v13H6z"/><path d="m9.5 13.5 2 2 3.5-4"/></svg>
+      <span class="lb">ข้อ 3 KPI ส่งเบิกสินค้า</span><span class="lb-s" aria-hidden="true">ข้อ 3</span>
+    </button>
+    <button class="nav-item" type="button" data-view="kpi4" title="ข้อ 4 KPI ติดตามรายการรอรถซ่อม">
+      <svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+      <span class="lb">ข้อ 4 KPI ติดตามรายการรอรถซ่อม</span><span class="lb-s" aria-hidden="true">ข้อ 4</span>
+    </button>
+    <button class="nav-item" type="button" data-view="kpi5" title="ข้อ 5 KPI Stock Control">
+      <svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+      <span class="lb">ข้อ 5 KPI Stock Control</span><span class="lb-s" aria-hidden="true">ข้อ 5</span>
+    </button>
+  </nav>
+  <div class="side-foot">
+    <button class="side-toggle" id="btnSide" type="button" aria-controls="sidebar" aria-expanded="true">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>
+      <span>ย่อเมนู</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ============ แถบบน: ชื่อหน้า + เวลาอัปเดต + รีเฟรช ============ -->
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="brandmark top-brand" aria-hidden="true">
+      <span class="logo-em"></span>
+    </div>
+    <div class="top-title">
+      <h1 id="ttl" aria-live="polite">Dashboard KPI รวม</h1>
+      <div class="meta-line" id="meta" role="status" aria-live="polite" aria-atomic="true">กำลังโหลดข้อมูล…</div>
+    </div>
+    <div class="appbar-actions">
+      <button class="btn" id="btnRefresh" type="button">
+        <svg class="rf" aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <svg class="spin" aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span class="rf-lb">รีเฟรชข้อมูล</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main class="content" id="main" tabindex="-1">
+
+    <div id="error"></div>
+    <div id="warnings"></div>
+
+      <!-- ============ Dashboard KPI รวม : ภาพรวมผู้บริหาร ============ -->
+      <section id="view-dash" class="view" role="region" aria-labelledby="ttl">
+        <div id="dashSummary"></div>
+        <div class="dash-kpis" id="dashCards"></div>
+
+        <div class="panel">
+          <div class="sec-title">
+            <h2>KPI รายเดือน ทุกข้อ</h2>
+            <span>พื้นเขียว = ผ่านเป้า · พื้นแดง = ไม่ผ่าน · ข้อ 1, 2, 5 ยิ่งต่ำยิ่งดี · ข้อ 3, 4 ยิ่งสูงยิ่งดี</span>
+          </div>
+          <div class="tbl-scroll"><table id="tblDashMatrix" class="tbl-sticky dash-matrix">
+            <thead><tr></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ============ KPI ข้อ 1 : KPI เสียหาย WH ============ -->
+      <section id="view-kpi1" class="view" role="region" aria-labelledby="ttl">
+        <div id="kpiBlocks1"></div>
+        <div id="cards1" class="cards"></div>
+        <div id="kpi1Warn"></div>
+
+        <div class="panel">
+          <div class="sec-title">
+            <h2>แนวโน้ม KPI รายเดือน</h2>
+            <span>KPI % เทียบเป้าหมาย (ยิ่งต่ำยิ่งดี) · เขียว = ผ่าน · แดง = ไม่ผ่าน · เส้นประ = เป้าหมาย · ใต้ชื่อเดือน = เสียหาย / สต็อกสิ้นเดือน (ชิ้น)</span>
+          </div>
+          <div class="chart-box k1-main"><canvas id="kpiChart" role="img" aria-label="กราฟแท่ง KPI ความเสียหายรายเดือนเทียบเป้าหมาย พร้อมจำนวนเสียหายและสต็อกสิ้นเดือนใต้ชื่อเดือน"></canvas></div>
+        </div>
+
+        <div class="panel">
+          <div class="sec-title"><h2>สรุป KPI รายเดือน</h2><span>กดตัวเลขสต็อกเพื่อแก้ไข</span></div>
+
+          <div class="tbl-scroll"><table id="tblMonths"><thead><tr>
+            <th>เดือน</th>
+            <th class="num">สต็อกสิ้นเดือน (ชิ้น)</th>
+            <th class="num">เสียหายรวม (ชิ้น)</th>
+            <th class="num">KPI</th>
+            <th class="num">เป้าหมาย</th>
+            <th>สถานะ</th>
+          </tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div class="sec-title"><h2>ประเภทความเสียหาย</h2></div>
+        <div class="typecards" id="typeCards"></div>
+
+        <div class="panel">
+          <div class="sec-title">
+            <h2>ทะเบียนเหตุสินค้าเสียหาย</h2>
+            <div class="sec-actions">
+              <button class="btn-sm" id="btnAddInc" type="button" data-act="add-inc">
+                <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                <span>เพิ่มรายการ</span>
+              </button>
+            </div>
+          </div>
+          <div class="filters">
+            <div class="fld"><label for="fType">ประเภทความเสียหาย</label><select id="fType"></select></div>
+            <div class="fld"><label for="fSku">SKU</label><select id="fSku"></select></div>
+            <div class="fld"><label for="fLoc">พื้นที่ / Location</label><select id="fLoc"></select></div>
+            <div class="fld"><label for="fQ">ค้นหา</label><input id="fQ" type="search" placeholder="เลขตัวถัง, สินค้า, ผู้รับผิดชอบ…"></div>
+            <button class="btn-ghost" id="btnReset" type="button">ล้างตัวกรอง</button>
+            <div class="count" id="fCount" role="status" aria-live="polite"></div>
+          </div>
+          <div class="tbl-scroll"><table id="tblInc"><thead><tr>
+            <th class="num">#</th>
+            <th>วันที่พบ</th>
+            <th>เลขตัวถัง</th>
+            <th>SKU</th>
+            <th>รายละเอียดสินค้า</th>
+            <th class="num">เสียหาย (ชิ้น)</th>
+            <th>พื้นที่</th>
+            <th>ประเภทความเสียหาย</th>
+            <th>สาเหตุ</th>
+            <th>การแก้ไขทันที</th>
+            <th>ผู้รับผิดชอบ</th>
+            <th>สถานะ</th>
+            <th>หมายเหตุ</th>
+            <th class="acth">จัดการ</th>
+          </tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div class="panel">
+          <div class="sec-title"><h2>สูตรและขอบเขตการนับ</h2></div>
+          <details id="notesWrap">
+            <summary>ดูรายละเอียดสูตร</summary>
+            <div class="notes" id="notes"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ KPI ข้อ 2 : ข้อมูลการจัดสินค้า ============ -->
+      <section id="view-kpi2" class="view" role="region" aria-labelledby="ttl">
+        <div id="kpiBlocks2"></div>
+      </section>
+
+      <!-- ============ KPI ข้อ 3 : ส่งเบิกสินค้า (ไฟล์สถานะการส่งเบิกสินค้า) ============ -->
+      <section id="view-kpi3" class="view" role="region" aria-labelledby="ttl">
+        <div id="kpiBlocks3"></div>
+      </section>
+
+      <!-- ============ KPI ข้อ 4 : งานซ่อม (ไฟล์บันทึกรายการรถรอซ่อม) ============ -->
+      <section id="view-kpi4" class="view" role="region" aria-labelledby="ttl">
+        <div id="kpiBlocks4"></div>
+      </section>
+
+      <section id="view-kpi5" class="view" role="region" aria-labelledby="ttl">
+        <div id="kpiBlocks5"></div>
+        <div class="panel">
+          <div class="sec-title"><h2>แนวโน้ม KPI รายเดือน</h2><span>อัตราของขาด เทียบกับเป้าหมาย</span></div>
+          <div class="chart-box"><canvas id="stockCtrlKpiChart"></canvas></div>
+        </div>
+      </section>
+
+      <footer id="foot"></footer>
+    </main>
+</div>
+
+<!-- ============ modal: กำหนดเป้าหมาย KPI ============ -->
+<div class="modal" id="mTarget" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-card sm" role="dialog" aria-modal="true" aria-labelledby="mTargetTtl">
+    <div class="modal-hd">
+      <h3 id="mTargetTtl">กำหนดเป้าหมาย KPI</h3>
+      <button class="ico-btn" type="button" data-act="close-modal" aria-label="ปิดหน้าต่าง">
+        <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-bd">
+      <div class="fld">
+        <label for="tPct">เป้าหมาย (เปอร์เซ็นต์)</label>
+        <input id="tPct" type="number" step="0.001" min="0" max="100" inputmode="decimal" placeholder="เช่น 0.5">
+      </div>
+      <div class="hint">ระบุเป็นตัวเลขเปอร์เซ็นต์ เช่น <b>0.5</b> = 0.500% ·
+        <b>0 = ไม่ยอมให้เสียหายแม้ 1 ชิ้น</b></div>
+      <div class="presets" role="group" aria-label="ค่าเป้าหมายที่ใช้บ่อย">
+        <button class="chipbtn" type="button" data-pct="0">0%</button>
+        <button class="chipbtn" type="button" data-pct="0.5">0.5%</button>
+        <button class="chipbtn" type="button" data-pct="1">1%</button>
+        <button class="chipbtn" type="button" data-pct="2">2%</button>
+      </div>
+      <div class="form-err" id="tErr" hidden></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-ghost" type="button" data-act="close-modal">ยกเลิก</button>
+      <button class="btn" type="button" id="tSave">บันทึกเป้าหมาย</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ modal: เพิ่ม / แก้ไขรายการในทะเบียนเหตุ ============ -->
+<div class="modal" id="mInc" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mIncTtl">
+    <div class="modal-hd">
+      <h3 id="mIncTtl">เพิ่มรายการ</h3>
+      <button class="ico-btn" type="button" data-act="close-modal" aria-label="ปิดหน้าต่าง">
+        <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form class="modal-bd" id="incForm" novalidate>
+      <input type="hidden" id="iRow">
+      <div class="form-grid">
+        <div class="fld"><label for="iDate">วันที่พบ *</label><input id="iDate" type="date"></div>
+        <div class="fld"><label for="iQty">จำนวนเสียหาย (ชิ้น) *</label><input id="iQty" type="number" min="1" step="1" inputmode="numeric" placeholder="เช่น 2"></div>
+        <div class="fld"><label for="iContainer">เลขตัวถัง</label><input id="iContainer" type="text" maxlength="200" autocomplete="off"></div>
+        <div class="fld"><label for="iSku">SKU</label><input id="iSku" type="text" maxlength="200" autocomplete="off"></div>
+        <div class="fld span2"><label for="iProduct">รายละเอียดสินค้า</label><input id="iProduct" type="text" maxlength="500" autocomplete="off"></div>
+        <div class="fld"><label for="iLocation">พื้นที่ / Location</label><input id="iLocation" type="text" maxlength="200" autocomplete="off" list="dlLoc"></div>
+        <div class="fld"><label for="iDamageType">ประเภทความเสียหาย</label><input id="iDamageType" type="text" maxlength="200" autocomplete="off"></div>
+        <div class="fld"><label for="iCause">สาเหตุ</label><input id="iCause" type="text" maxlength="200" autocomplete="off" list="dlCause"></div>
+        <div class="fld"><label for="iFix">การแก้ไขทันที</label><input id="iFix" type="text" maxlength="200" autocomplete="off"></div>
+        <div class="fld"><label for="iOwner">ผู้รับผิดชอบ</label><input id="iOwner" type="text" maxlength="200" autocomplete="off"></div>
+        <div class="fld"><label for="iStatus">สถานะ</label><input id="iStatus" type="text" maxlength="200" autocomplete="off"></div>
+        <div class="fld span2"><label for="iNote">หมายเหตุ</label><input id="iNote" type="text" maxlength="500" autocomplete="off"></div>
+      </div>
+      <div class="hint">ช่องที่มี <b>*</b> ต้องกรอก · ช่อง "สาเหตุ" ถูกใช้เป็นประเภทในกราฟ ·
+        วันที่ต้องเป็นวันที่จริง เพื่อให้สูตรสรุปรายเดือนนับให้</div>
+      <div class="form-err" id="iErr" hidden></div>
+      <!-- ตัวเลือกช่วยกรอก: ค่าที่มีอยู่แล้วในทะเบียน เพื่อไม่ให้เกิดหมวดใหม่จากคำที่พิมพ์ต่าง -->
+      <datalist id="dlCause"></datalist>
+      <datalist id="dlLoc"></datalist>
+    </form>
+    <div class="modal-ft">
+      <button class="btn-ghost" type="button" data-act="close-modal">ยกเลิก</button>
+      <button class="btn" type="button" id="iSave">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ modal: ตั้งค่า KPI ข้อ 4 ============ -->
+<div class="modal" id="mAgingCfg" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-card sm" role="dialog" aria-modal="true" aria-labelledby="mAgingCfgTtl">
+    <div class="modal-hd">
+      <h3 id="mAgingCfgTtl">ตั้งเป้าหมาย KPI ติดตามรายการรอรถซ่อม</h3>
+      <button class="ico-btn" type="button" data-act="close-modal" aria-label="ปิดหน้าต่าง">
+        <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-bd">
+      <div class="fld">
+        <label for="agTarget">เป้าหมาย KPI (%)</label>
+        <input id="agTarget" type="number" step="0.1" min="0" max="100" inputmode="decimal" placeholder="เช่น 90">
+      </div>
+      <div class="hint">KPI = รายการที่ <b>ผ่าน</b> ÷ (ผ่าน + ไม่ผ่าน) × 100 · ผลผ่าน/ไม่ผ่านของแต่ละคันมาจากระบบบันทึกรายการรถรอซ่อม · ค่าเป้าหมายเก็บใน Script Property ของเว็บนี้</div>
+      <div class="form-err" id="agCfgErr" hidden></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-ghost" type="button" data-act="close-modal">ยกเลิก</button>
+      <button class="btn" type="button" id="agCfgSave">บันทึกการตั้งค่า</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ modal: ตั้งเป้าหมาย KPI ข้อ 2 ============ -->
+<div class="modal" id="mAllocCfg" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-card sm" role="dialog" aria-modal="true" aria-labelledby="mAllocCfgTtl">
+    <div class="modal-hd">
+      <h3 id="mAllocCfgTtl">ตั้งเป้าหมาย KPI ข้อ 2 (DAT การจัดสินค้า)</h3>
+      <button class="ico-btn" type="button" data-act="close-modal" aria-label="ปิดหน้าต่าง">
+        <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-bd">
+      <div class="fld">
+        <label for="alTarget">% งานช้าสูงสุดที่ยอมรับได้ (%)</label>
+        <input id="alTarget" type="number" step="0.1" min="0" max="100" inputmode="decimal" placeholder="เช่น 10">
+      </div>
+      <div class="hint">KPI = งานช้า <b>DAT &gt; 2 วัน</b> (FG) ÷ รายการ FG ทั้งหมดของปี × 100 · <b>ไม่เกินเป้า = ผ่าน</b> (ยิ่งต่ำยิ่งดี) · ค่าเป้าหมายเก็บใน Script Property ของเว็บนี้</div>
+      <div class="form-err" id="alCfgErr" hidden></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-ghost" type="button" data-act="close-modal">ยกเลิก</button>
+      <button class="btn" type="button" id="alCfgSave">บันทึกการตั้งค่า</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ modal: ตั้งเป้าหมาย KPI ข้อ 3 ============ -->
+<div class="modal" id="mPickCfg" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-card sm" role="dialog" aria-modal="true" aria-labelledby="mPickCfgTtl">
+    <div class="modal-hd">
+      <h3 id="mPickCfgTtl">ตั้งเป้าหมาย KPI ส่งเบิกสินค้า</h3>
+      <button class="ico-btn" type="button" data-act="close-modal" aria-label="ปิดหน้าต่าง">
+        <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-bd">
+      <div class="fld">
+        <label for="pkTarget">เป้าหมาย KPI (%)</label>
+        <input id="pkTarget" type="number" step="0.1" min="0" max="100" inputmode="decimal" placeholder="เช่น 90">
+      </div>
+      <div class="hint">KPI = รายการที่ <b>ผ่าน</b> ÷ (ผ่าน + ไม่ผ่าน) × 100 · ไม่มีสินค้า ไม่ผ่านเมื่อ ≥ 2 วันทำการ · ส่งพ่นสี ไม่ผ่านเมื่อ ≥ 5 วันทำการ · ค่าเป้าหมายเก็บใน Script Property ของเว็บนี้</div>
+      <div class="form-err" id="pkCfgErr" hidden></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-ghost" type="button" data-act="close-modal">ยกเลิก</button>
+      <button class="btn" type="button" id="pkCfgSave">บันทึกการตั้งค่า</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ modal: อัปเดตจำนวนรายเดือน (ข้อ 5) ============ -->
+<div class="modal" id="mStockCtrl" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-card sm" role="dialog" aria-modal="true" aria-labelledby="mStockCtrlTtl">
+    <div class="modal-hd">
+      <h3 id="mStockCtrlTtl">อัปเดตจำนวนรายเดือน</h3>
+      <button class="ico-btn" type="button" data-act="close-modal" aria-label="ปิดหน้าต่าง">
+        <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form class="modal-bd" id="stockCtrlForm" novalidate>
+      <input type="hidden" id="scRow">
+      <input type="hidden" id="scMonth">
+      <p class="modal-note" style="margin:0 0 12px">เดือน <b id="scMonthTxt">—</b></p>
+      <div class="fld">
+        <label for="scIssued">จำนวนรายการเบิกทั้งหมด *</label>
+        <input id="scIssued" type="number" min="0" step="1" inputmode="numeric" placeholder="เช่น 457">
+      </div>
+      <div class="fld" style="margin-top:12px">
+        <label for="scShort">จำนวนรายการที่ไม่มีสินค้าส่ง *</label>
+        <input id="scShort" type="number" min="0" step="1" inputmode="numeric" placeholder="เช่น 168">
+      </div>
+      <div class="hint">จำนวนที่ไม่มีสินค้าส่งต้องไม่เกินจำนวนเบิกทั้งหมด ·
+        ระบบจะคำนวณอัตราของขาด (KPI) และสถานะให้ใหม่ทั้งตาราง</div>
+      <div class="form-err" id="scErr" hidden></div>
+    </form>
+    <div class="modal-ft">
+      <button class="btn-ghost" type="button" data-act="close-modal">ยกเลิก</button>
+      <button class="btn" type="button" id="scSave">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ modal: สต็อกสิ้นเดือน (Dashboard → สรุป KPI รายเดือน) ============ -->
+<div class="modal" id="mStock" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-card sm" role="dialog" aria-modal="true" aria-labelledby="mStockTtl">
+    <div class="modal-hd">
+      <h3 id="mStockTtl">อัปเดตสต็อกสิ้นเดือน</h3>
+      <button class="ico-btn" type="button" data-act="close-modal" aria-label="ปิดหน้าต่าง">
+        <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form class="modal-bd" id="stockForm" novalidate>
+      <input type="hidden" id="skRow">
+      <input type="hidden" id="skMonth">
+      <p class="modal-note" style="margin:0 0 12px">เดือน <b id="skMonthTxt">—</b></p>
+      <div class="fld">
+        <label for="skQty">สต็อกสิ้นเดือน (ชิ้น)</label>
+        <input id="skQty" type="number" min="0" step="1" inputmode="numeric" placeholder="เช่น 12500">
+      </div>
+      <div class="hint">จำนวนเต็ม ≥ 0 · เว้นว่าง = ล้างค่า (สถานะเป็น “รอกรอกสต็อก”) ·
+        ระบบคำนวณ KPI และสถานะเดือนนี้ใหม่ให้ทันที</div>
+      <div class="form-err" id="skErr" hidden></div>
+    </form>
+    <div class="modal-ft">
+      <button class="btn-ghost" type="button" data-act="close-modal">ยกเลิก</button>
+      <button class="btn" type="button" id="skSave">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ modal: ยืนยันการลบ ============ -->
+<div class="modal" id="mConfirm" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-card sm" role="dialog" aria-modal="true" aria-labelledby="mConfirmTtl">
+    <div class="modal-hd">
+      <h3 id="mConfirmTtl">ลบรายการนี้?</h3>
+      <button class="ico-btn" type="button" data-act="close-modal" aria-label="ปิดหน้าต่าง">
+        <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-bd">
+      <p class="modal-note" id="mConfirmBody"></p>
+      <p class="modal-note" style="margin-top:10px">
+        <span class="who" id="cWho">การลบจะลบแถวออกจากชีต "KPI เสียหาย WH" จริง และกู้คืนไม่ได้</span>
+      </p>
+      <div class="form-err" id="cErr" hidden></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-ghost" type="button" data-act="close-modal">ยกเลิก</button>
+      <button class="btn btn-danger" type="button" id="cYes">ลบรายการ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js?v=2c40fdac"></script>
+<script src="assets/js/app.js?v=2c40fdac"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# ไฟล์ข้อมูลจริง ห้ามขึ้น repo สาธารณะ
+*.csv
+*.xlsx
+*.xls
+*.enc
+*.pdf
+.env
+.DS_Store
+Thumbs.db
