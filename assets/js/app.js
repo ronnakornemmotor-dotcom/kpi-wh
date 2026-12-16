@@ -271,13 +271,22 @@
         cells + '<td class="num"><b>' + nf(d.total) + "</b></td></tr>";
     }).join("");
 
-    var colTot = cs.map(function (c) {
+    var sums = cs.map(function (c) {
       var s = 0;
       a.months.forEach(function (mo) { s += mo[st].causes[c] || 0; });
+      return s;
+    });
+    var colTot = sums.map(function (s) {
       return '<td class="num">' + (s ? nf(s) : "·") + "</td>";
     }).join("");
+    var grand = a.lateByStatus[st] || 0;
     var foot = '<tr class="row-total"><td>รวมทั้งปี</td>' + colTot +
-      '<td class="num">' + nf(a.lateByStatus[st] || 0) + "</td></tr>";
+      '<td class="num">' + nf(grand) + "</td></tr>" +
+      '<tr class="row-pct"><td>สัดส่วน %</td>' +
+      sums.map(function (s) {
+        return '<td class="num">' + (grand && s ? (s / grand * 100).toFixed(1) + "%" : "·") + "</td>";
+      }).join("") +
+      '<td class="num">' + (grand ? "100%" : "·") + "</td></tr>";
 
     return tbl(st + " — สาเหตุ DAT > 2 วัน แยกรายเดือน", head, body, foot);
   }

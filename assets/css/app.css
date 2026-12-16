@@ -435,6 +435,7 @@ tr.row-flag td{background:#fffdf7;color:var(--ink-3)}
 tr.row-flag:hover td{background:#fdf7ec}
 tr.row-total td{background:var(--panel-2);font-weight:700;border-top:2px solid var(--brand-2)}
 tr.row-total:hover td{background:var(--panel-2)}
+tr.row-pct td,tr.row-pct:hover td{background:var(--panel-2);font-weight:600;color:var(--brand-2)}
 .tbl-hint{font-size:.8rem;color:var(--ink-3);margin:0 0 10px;line-height:1.6}
 .tbl-hint b{color:var(--ink-2);font-weight:600}
 /* ตาราง/การ์ดย่อยในข้อ 2 อยู่ในการ์ด .kpiblock อยู่แล้ว
