@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<link rel="stylesheet" href="assets/css/app.css?v=3439f755">
+<link rel="stylesheet" href="assets/css/app.css?v=573f68cf">
 <link rel="icon" href="assets/img/logo.jpg">
 </head>
 <body>
@@ -91,7 +91,7 @@
         <div class="panel">
           <div class="sec-title">
             <h2>KPI รายเดือน ทุกข้อ</h2>
-            <span>พื้นเขียว = ผ่านเป้า · พื้นแดง = ไม่ผ่าน · ข้อ 1, 2, 5 ยิ่งต่ำยิ่งดี · ข้อ 3, 4 ยิ่งสูงยิ่งดี</span>
+            <span>พื้นเขียว = ผ่านเป้า · พื้นแดง = ไม่ผ่าน · ข้อ 1, 5 ยิ่งต่ำยิ่งดี · ข้อ 2, 3, 4 ยิ่งสูงยิ่งดี</span>
           </div>
           <div class="tbl-scroll"><table id="tblDashMatrix" class="tbl-sticky dash-matrix">
             <thead><tr></tr></thead><tbody></tbody></table></div>
@@ -309,10 +309,10 @@
     </div>
     <div class="modal-bd">
       <div class="fld">
-        <label for="alTarget">% งานช้าสูงสุดที่ยอมรับได้ (%)</label>
-        <input id="alTarget" type="number" step="0.1" min="0" max="100" inputmode="decimal" placeholder="เช่น 10">
+        <label for="alTarget">% ทันเวลาขั้นต่ำ (%)</label>
+        <input id="alTarget" type="number" step="0.1" min="0" max="100" inputmode="decimal" placeholder="เช่น 90">
       </div>
-      <div class="hint">KPI = งานช้า <b>DAT &gt; 2 วัน</b> (FG) ÷ รายการ FG ทั้งหมดของปี × 100 · <b>ไม่เกินเป้า = ผ่าน</b> (ยิ่งต่ำยิ่งดี) · ค่าเป้าหมายเก็บใน Script Property ของเว็บนี้</div>
+      <div class="hint">KPI = งานทันเวลา <b>DAT ≤ 2 วัน</b> (FG) ÷ รายการ FG ทั้งหมดของปี × 100 · <b>ไม่ต่ำกว่าเป้า = ผ่าน</b> (ยิ่งสูงยิ่งดี) · ค่าเป้าหมายเก็บใน Script Property ของเว็บนี้</div>
       <div class="form-err" id="alCfgErr" hidden></div>
     </div>
     <div class="modal-ft">
@@ -435,7 +435,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js?v=3439f755"></script>
-<script src="assets/js/app.js?v=3439f755"></script>
+<script src="config.js?v=573f68cf"></script>
+<script src="assets/js/app.js?v=573f68cf"></script>
 </body>
 </html>

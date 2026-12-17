@@ -116,9 +116,9 @@ var ALLOC_OTHER_CHANNEL = 'อื่นๆ';
    แถว SP ถูกตัดทิ้งตั้งแต่ต้นใน aggregateAlloc_() จึงไม่อยู่ในตัวเลขใด ๆ ของข้อ 2 */
 var ALLOC_STATUSES = ['FG'];
 
-/* เป้าหมาย KPI ข้อ 2 (%) — งานช้า DAT > 2 วัน ÷ FG ทั้งหมด ต้องไม่เกินค่านี้ (ตกลงกับผู้ใช้ 14/11/2569)
-   แก้ได้ด้วย Script Property "ALLOC_KPI_TARGET" */
-var ALLOC_DEFAULT_TARGET = 10;
+/* เป้าหมาย KPI ข้อ 2 (%) — % ทันเวลา (FG ที่ DAT ≤ 2 วัน ÷ FG ทั้งหมด) ต้องไม่ต่ำกว่าค่านี้
+   (เดิม 14/11/2569 = % งานช้า ≤ 10 · เปลี่ยน 17/12/2569 = % ทันเวลา ≥ 90) แก้ได้ด้วย Script Property "ALLOC_KPI_TARGET" */
+var ALLOC_DEFAULT_TARGET = 90;
 
 /* สาเหตุของงานที่ยังไม่ช้า — ใช้ตัดออกจากรายงาน DAT>2 */
 var ALLOC_ONTIME_CAUSE = 'ทันเวลา';
@@ -2602,7 +2602,7 @@ function readPick_(now, warnings) {
 }
 
 /** ตั้งเป้าหมาย KPI ข้อ 3 (%) — เก็บใน Script Property ไม่แตะไฟล์ต้นทาง */
-/** บันทึกเป้าหมาย KPI ข้อ 2 (% งานช้า DAT > 2 วัน สูงสุดที่ยอมรับ) จากปุ่ม ตั้งเป้าหมาย ในหน้าข้อ 2 */
+/** บันทึกเป้าหมาย KPI ข้อ 2 (% ทันเวลา DAT ≤ 2 วัน ขั้นต่ำ) จากปุ่ม ตั้งเป้าหมาย ในหน้าข้อ 2 */
 function saveAllocConfig_(target) {
   var t = parseNum_(target, null);
   if (t === null || !isFinite(t)) throw new Error('เป้าหมาย KPI ต้องเป็นตัวเลข');

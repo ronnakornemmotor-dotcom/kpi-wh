@@ -402,13 +402,13 @@
     var head = "<th>เดือน</th>" +
       cols.map(function (c) { return '<th class="num">' + esc(c) + "</th>"; }).join("") +
       '<th class="num">รวม</th>' +
-      '<th class="num">FG ทั้งหมด</th><th class="num">% งานช้า</th>';
+      '<th class="num">FG ทั้งหมด</th><th class="num">% ทันเวลา</th>';
 
-    /* % งานช้าของเดือน = ช้า ÷ FG ทั้งหมดของเดือน · ป้ายสีเทียบเป้า (ไม่เกิน = ผ่าน) */
+    /* % ทันเวลาของเดือน = (FG ทั้งหมด − ช้า) ÷ FG ทั้งหมดของเดือน · ป้ายสีเทียบเป้า (ไม่ต่ำกว่า = ผ่าน) */
     var tgt2 = allocTarget();
     function rateCell(late, all) {
       if (!all) return '<td class="num zero">·</td>';
-      var r = late / all * 100, st = dashLowState(r, tgt2);
+      var r = (all - late) / all * 100, st = dashRateState(r, tgt2);
       return '<td class="num"><span class="pill ' + (st === "none" ? "pending" : st) + '">' + pct(r, 1) + "</span></td>";
     }
 
@@ -436,7 +436,7 @@
     return tbl("ปัญหา DAT > 2 วัน แยกตามเดือน (อิง Posting Date)", head, body, foot, {
       cls: "tbl-sticky",
       note: "1 แถว = 1 เดือน · เฉพาะ FG · ปี " + esc(a.year) +
-            " (" + nf(grand) + " รายการ) · % งานช้า = รวม ÷ FG ทั้งหมด · เป้า ≤ " + pct(tgt2, 1)
+            " (" + nf(grand) + " รายการช้า) · % ทันเวลา = (FG ทั้งหมด − รวม) ÷ FG ทั้งหมด · เป้า ≥ " + pct(tgt2, 1)
     });
   }
 
@@ -610,16 +610,16 @@
       cfgAct: "alloc-cfg",
       metrics: [
         {
-          /* KPI ข้อ 2 = % งานช้า (ช้า ÷ FG ทั้งหมดของปี) เทียบเป้า ≤ allocTarget() — ยิ่งต่ำยิ่งดี */
-          k: "% งานช้า DAT > 2 วัน (KPI)", raw: true, accent: true,
+          /* KPI ข้อ 2 = % ทันเวลา (FG ที่ DAT ≤ 2 วัน ÷ FG ทั้งหมดของปี) เทียบเป้า ≥ allocTarget() — ยิ่งสูงยิ่งดี */
+          k: "% ทันเวลา DAT ≤ 2 วัน (KPI)", raw: true, accent: true,
           v: function () {
             var a = A(); if (!a.ok) return "—";
-            var r = allocLateRate(a), st = dashLowState(r, allocTarget());
+            var r = allocOnTimeRate(a), st = dashRateState(r, allocTarget());
             return esc(pct(r, 1)) + (st === "none" ? "" : ' <span class="pill ' + st + '">' + (st === "pass" ? "ผ่าน" : "ไม่ผ่าน") + "</span>");
           },
           d: function () {
             var a = A(); if (!a.ok) return "";
-            return "เป้า ≤ " + pct(allocTarget(), 1) + " · ช้า " + nf(a.lateCount) + " จาก " + nf(allocBase(a)) + " รายการ FG";
+            return "เป้า ≥ " + pct(allocTarget(), 1) + " · ทันเวลา " + nf(allocBase(a) - a.lateCount) + " จาก " + nf(allocBase(a)) + " รายการ FG (ช้า " + nf(a.lateCount) + ")";
           }
         },
         {
@@ -1661,7 +1661,7 @@
       .withSuccessHandler(function (data) {
         busy(btn, false); closeModals();
         if (data && data.meta) { D = data; renderAll(); }
-        toast("บันทึกเป้าหมาย KPI ข้อ 2 เป็น ≤ " + pct(t, 1) + " แล้ว");
+        toast("บันทึกเป้าหมาย KPI ข้อ 2 เป็น ≥ " + pct(t, 1) + " แล้ว");
       })
       .withFailureHandler(function (err) {
         busy(btn, false);
@@ -1924,10 +1924,12 @@
   /* ข้อ 2: ตัวหาร = FG ของปีรายงาน (rowCount นับทุกปี — ใช้เมื่อแคชเก่าไม่มี yearRowCount) */
   function allocBase(a) { return a.yearRowCount || a.rowCount || 0; }
   function allocLateRate(a) { var b = allocBase(a); return b ? a.lateCount / b * 100 : null; }
-  /* เป้าข้อ 2 (%) จากเซิร์ฟเวอร์ · แคชเก่าไม่มีค่า = 10 */
+  /* KPI ข้อ 2 = % ทันเวลา (DAT ≤ 2 วัน) = 100 − % งานช้า (ตกลงกับผู้ใช้ 17/12/2569: เป้าไม่ต่ำกว่า 90%) */
+  function allocOnTimeRate(a) { var b = allocBase(a); return b ? (b - a.lateCount) / b * 100 : null; }
+  /* เป้าข้อ 2 (% ทันเวลาขั้นต่ำ) จากเซิร์ฟเวอร์ · แคชเก่าไม่มีค่า = 90 */
   function allocTarget() {
     var a = D.alloc;
-    return (a && a.target !== null && a.target !== undefined && isFinite(a.target)) ? a.target : 10;
+    return (a && a.target !== null && a.target !== undefined && isFinite(a.target)) ? a.target : 90;
   }
   /* อัตราผ่าน (ยิ่งสูงยิ่งดี) เทียบเป้า */
   function dashRateState(v, t) {
@@ -1976,21 +1978,21 @@
       total: { v: pct(y.kpi, 3), st: dashState(y.status) }
     } : dashNoData(1, "เสียหาย WH", "kpi1", "โหลดข้อมูลข้อ 1 ไม่สำเร็จ"));
 
-    /* ข้อ 2 — % งานช้า DAT > 2 วัน = ช้า ÷ FG ทั้งหมด (ยิ่งต่ำยิ่งดี) · เป้า ≤ ALLOC_KPI_TARGET (ค่าเริ่มต้น 10%) */
+    /* ข้อ 2 — % ทันเวลา DAT ≤ 2 วัน = (FG − ช้า) ÷ FG ทั้งหมด (ยิ่งสูงยิ่งดี) · เป้า ≥ ALLOC_KPI_TARGET (ค่าเริ่มต้น 90%) */
     var a = A();
     if (a && a.ok) {
       var t2 = allocTarget();
       var base2 = allocBase(a);
-      var r2 = allocLateRate(a);
-      var st2 = dashLowState(r2, t2);
+      var r2 = allocOnTimeRate(a);
+      var st2 = dashRateState(r2, t2);
       out.push({
         no: 2, name: "DAT การจัดสินค้า", view: "kpi2",
         value: pct(r2, 1), st: st2, stText: r2 === null ? "ไม่มีข้อมูล" : (st2 === "pass" ? "ผ่าน" : "ไม่ผ่าน"),
-        target: "เป้า ≤ " + pct(t2, 1),
-        detail: "งานช้า DAT > 2 วัน (FG) " + nf(a.lateCount) + " จาก " + nf(base2) + " รายการ",
+        target: "เป้า ≥ " + pct(t2, 1),
+        detail: "ทันเวลา DAT ≤ 2 วัน (FG) " + nf(base2 - a.lateCount) + " จาก " + nf(base2) + " รายการ",
         months: (a.months || []).filter(function (mo) { return mo.totalRows > 0; }).map(function (mo) {
-          var v = ((mo.FG && mo.FG.total) || 0) / mo.totalRows * 100;
-          return { key: dashYm(a.year || meta.year, mo.month), v: pct(v, 1), st: dashLowState(v, t2) };
+          var v = (mo.totalRows - ((mo.FG && mo.FG.total) || 0)) / mo.totalRows * 100;
+          return { key: dashYm(a.year || meta.year, mo.month), v: pct(v, 1), st: dashRateState(v, t2) };
         }),
         total: { v: pct(r2, 1), st: st2 }
       });
